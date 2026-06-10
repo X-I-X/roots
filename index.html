@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooted in Resilience — Project Deep Roots</title>
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --forest:   #0d2818;
+      --deep:     #122b1e;
+      --mid:      #1e4d32;
+      --sage:     #2e7d52;
+      --leaf:     #4caf78;
+      --lime:     #8fd8a0;
+      --gold:     #c9a84c;
+      --gold-lt:  #e8c96b;
+      --cream:    #f5f0e3;
+      --warm:     #faf7f0;
+      --earth:    #7a5c2e;
+      --stone:    #b8a898;
+      --charcoal: #1c1c1e;
+      --white:    #ffffff;
+
+      --ff-serif: 'Playfair Display', Georgia, serif;
+      --ff-sans:  'Inter', system-ui, sans-serif;
+      --ff-mono:  'Space Mono', monospace;
+    }
+
+    /* ─── GLOBAL REVEAL OVERRIDES ───────────────────────────────────── */
+    .reveal-viewport { background: var(--forest); }
+
+    .reveal {
+      font-family: var(--ff-sans);
+      font-size: 38px;
+      color: var(--cream);
+    }
+
+    .reveal .slides section {
+      height: 100%;
+      padding: 0;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: var(--ff-serif);
+      text-transform: none;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .reveal p, .reveal li { margin: 0; line-height: 1.6; }
+    .reveal ul { list-style: none; padding: 0; }
+    .reveal a { color: var(--gold-lt); }
+
+    /* ─── SLIDE LAYOUTS ─────────────────────────────────────────────── */
+
+    /* Full-bleed wrapper */
+    .slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Noise texture overlay */
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ─── SLIDE 1 — TITLE ──────────────────────────────────────────── */
+    .s-title {
+      background: linear-gradient(160deg, #0a1f12 0%, #1a4228 50%, #0d2818 100%);
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 100px;
+    }
+
+    .s-title .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 0.32em;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 28px;
+    }
+
+    .s-title h1 {
+      font-size: 1.85em;
+      color: var(--white);
+      line-height: 1.08;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+
+    .s-title h1 em {
+      color: var(--gold-lt);
+      font-style: italic;
+    }
+
+    .s-title .subtitle {
+      font-size: 0.42em;
+      color: var(--stone);
+      max-width: 620px;
+      margin-bottom: 60px;
+      line-height: 1.6;
+    }
+
+    .s-title .presenters {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s-title .presenter {
+      font-size: 0.29em;
+      color: var(--lime);
+      font-weight: 500;
+    }
+
+    .s-title .presenter span {
+      color: var(--stone);
+      font-weight: 300;
+    }
+
+    .s-title .deco-ring {
+      position: absolute;
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(76,175,120,0.15);
+      box-shadow: 0 0 0 60px rgba(76,175,120,0.04),
+                  0 0 0 120px rgba(76,175,120,0.025),
+                  0 0 0 200px rgba(76,175,120,0.01);
+    }
+
+    .s-title .deco-ring::after {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    /* ─── SLIDE 2 — AGENDA ─────────────────────────────────────────── */
+    .s-agenda {
+      background: var(--deep);
+    }
+
+    .s-agenda .col-left {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 38%;
+      background: linear-gradient(180deg, var(--mid) 0%, #0e2518 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 70px 60px;
+    }
+
+    .s-agenda .col-left h2 {
+      font-size: 0.75em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .s-agenda .col-left .tagline {
+      font-size: 0.28em;
+      color: var(--leaf);
+      font-family: var(--ff-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .s-agenda .col-right {
+      position: absolute;
+      left: 38%; right: 0; top: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      padding: 60px 70px;
+    }
+
+    .agenda-list {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 40px;
+    }
+
+    .agenda-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.34em;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+
+    .agenda-list .num {
+      font-family: var(--ff-mono);
+      font-size: 0.85em;
+      color: var(--gold);
+      min-width: 22px;
+      margin-top: 1px;
+    }
+
+    /* ─── CONTENT SLIDE BASE ──────────────────────────────────────── */
+    .s-content {
+      background: var(--deep);
+      padding: 70px 100px;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 44px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(76,175,120,0.2);
+    }
+
+    .slide-num {
+      font-family: var(--ff-mono);
+      font-size: 0.28em;
+      color: var(--gold);
+      margin-top: 6px;
+      min-width: 40px;
+    }
+
+    .slide-header h2 {
+      font-size: 0.75em;
+      color: var(--white);
+    }
+
+    .slide-header .sub {
+      font-size: 0.3em;
+      color: var(--leaf);
+      font-weight: 400;
+      font-family: var(--ff-sans);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ─── CARD GRID ───────────────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(76,175,120,0.15);
+      border-radius: 12px;
+      padding: 28px 30px;
+      transition: border-color 0.2s;
+    }
+
+    .card .card-icon {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      font-family: var(--ff-sans);
+      font-size: 0.32em;
+      font-weight: 600;
+      color: var(--gold-lt);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card p, .card li {
+      font-size: 0.28em;
+      color: var(--stone);
+      line-height: 1.65;
+    }
+
+    .card ul { list-style: none; padding: 0; }
+    .card li::before {
+      content: '–';
+      margin-right: 8px;
+      color: var(--leaf);
+    }
+
+    /* ─── BULLET LIST ─────────────────────────────────────────────── */
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.32em;
+      color: var(--cream);
+      line-height: 1.55;
+    }
+
+    .bullet-list li::before {
+      content: '';
+      display: block;
+      min-width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--leaf);
+      margin-top: 9px;
+    }
+
+    /* ─── HIGHLIGHT BOX ───────────────────────────────────────────── */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(46,125,82,0.25) 0%, rgba(201,168,76,0.1) 100%);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 28px 36px;
+    }
+
+    .highlight-box p {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.37em;
+      color: var(--cream);
+      line-height: 1.65;
+    }
+
+    /* ─── PILL / TAG ──────────────────────────────────────────────── */
+    .pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 0.22em;
+      font-family: var(--ff-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(76,175,120,0.15);
+      color: var(--leaf);
+      border: 1px solid rgba(76,175,120,0.3);
+      margin-bottom: 12px;
+    }
+
+    /* ─── TWO-COL LAYOUT ──────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    /* ─── SLIDE 3 — EVOLVE ────────────────────────────────────────── */
+    .s-evolve {
+      background: linear-gradient(160deg, #0a1a10 0%, #152a1d 100%);
+      padding: 70px 100px;
+    }
+
+    /* ─── STAT BLOCK ──────────────────────────────────────────────── */
+    .stat-block {
+      text-align: center;
+      padding: 24px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+    }
+
+    .stat-block .stat-num {
+      font-family: var(--ff-serif);
+      font-size: 0.9em;
+      color: var(--gold-lt);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-block .stat-label {
+      font-size: 0.26em;
+      color: var(--stone);
+      line-height: 1.4;
+    }
+
+    /* ─── QUOTE SLIDE ─────────────────────────────────────────────── */
+    .s-quote {
+      background: linear-gradient(160deg, #0a1f12 0%, #1a4228 100%);
+      justify-content: center;
+      align-items: center;
+      padding: 80px 120px;
+      text-align: center;
+    }
+
+    .s-quote blockquote {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.65em;
+      color: var(--white);
+      line-height: 1.55;
+      max-width: 900px;
+      margin: 0 auto 32px;
+      quotes: none;
+    }
+
+    .s-quote .attribution {
+      font-family: var(--ff-mono);
+      font-size: 0.26em;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .s-quote .deco-line {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto;
+    }
+
+    /* ─── TIMELINE / STEP ─────────────────────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: var(--ff-mono);
+      font-size: 0.28em;
+      color: var(--gold);
+      min-width: 32px;
+      padding-top: 4px;
+    }
+
+    .step-content h4 {
+      font-family: var(--ff-sans);
+      font-size: 0.3em;
+      font-weight: 600;
+      color: var(--leaf);
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 0.27em;
+      color: var(--stone);
+      line-height: 1.55;
+    }
+
+    /* ─── ACCENT BAR ──────────────────────────────────────────────── */
+    .accent-bar {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    /* ─── TAG CLOUD ───────────────────────────────────────────────── */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.24em;
+      color: var(--cream);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(76,175,120,0.2);
+    }
+
+    /* ─── VISION SLIDE ───────────────────────────────────────────── */
+    .s-vision {
+      background: linear-gradient(180deg, #091610 0%, #152b1c 50%, #0a1f12 100%);
+      padding: 70px 100px;
+      justify-content: center;
+    }
+
+    /* ─── THANK YOU ───────────────────────────────────────────────── */
+    .s-thanks {
+      background: linear-gradient(160deg, #0a1f12 0%, #1a4228 60%, #0d2818 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 100px;
+    }
+
+    .s-thanks h1 {
+      font-size: 1.4em;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .s-thanks .sub {
+      font-size: 0.35em;
+      color: var(--leaf);
+      margin-bottom: 50px;
+    }
+
+    .s-thanks .date-badge {
+      display: inline-block;
+      padding: 8px 24px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 100px;
+      font-family: var(--ff-mono);
+      font-size: 0.26em;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    /* ─── DIVIDER LINE ────────────────────────────────────────────── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(76,175,120,0.3), transparent);
+      margin: 24px 0;
+    }
+
+    /* ─── PROGRESS BAR ────────────────────────────────────────────── */
+    .reveal .progress { color: var(--leaf); height: 3px; }
+
+    /* ─── SLIDE NUMBERS ───────────────────────────────────────────── */
+    .reveal .slide-number {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--stone);
+      background: transparent;
+      bottom: 20px;
+      right: 24px;
+    }
+
+    /* ─── ALLIANCE ROW ─────────────────────────────────────────── */
+    .alliance-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .alliance-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 18px 22px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(76,175,120,0.12);
+      border-radius: 10px;
+    }
+
+    .alliance-item .a-icon {
+      font-size: 0.55em;
+      margin-top: 2px;
+    }
+
+    .alliance-item h4 {
+      font-family: var(--ff-sans);
+      font-size: 0.29em;
+      font-weight: 600;
+      color: var(--gold-lt);
+      margin-bottom: 4px;
+    }
+
+    .alliance-item p {
+      font-size: 0.26em;
+      color: var(--stone);
+      line-height: 1.5;
+    }
+
+    /* ─── SLIDE-SPECIFIC BG ACCENTS ──────────────────────────────── */
+    .bg-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(76,175,120,0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 1 — TITLE                         ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-title">
+      <div class="bg-dot-grid"></div>
+      <div class="eyebrow">Project Deep Roots — Biomimicry Design Challenge</div>
+      <h1>Rooted in<br><em>Resilience</em></h1>
+      <p class="subtitle">Envisioning a thriving rural community in the face of major disturbances — inspired by the patterns, processes, and principles of nature.</p>
+      <div class="presenters">
+        <div class="presenter">Nan Woodman <span>— MS Biomimicry, Biology, Design, Permaculture, LID</span></div>
+        <div class="presenter">M.Sc. Jeffrey Randolph Reinhold <span>— Business Administration &amp; Engineering, Renewable Resources, Biomimicry</span></div>
+        <div class="presenter">Warren Brush <span>— Global Resilience Design Consultant, Permaculture, Regenerative Systems Design</span></div>
+      </div>
+      <div class="deco-ring"></div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 2 — AGENDA                        ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-agenda">
+      <div class="col-left">
+        <div class="accent-bar"></div>
+        <h2>What we'll cover</h2>
+        <p class="tagline">10 topics · 2017</p>
+      </div>
+      <div class="col-right">
+        <ul class="agenda-list">
+          <li><span class="num">01</span> Evolve to Survive</li>
+          <li><span class="num">02</span> Ferry County Context</li>
+          <li><span class="num">03</span> Inspiration from Nature</li>
+          <li><span class="num">04</span> Tall Grass Prairies</li>
+          <li><span class="num">05</span> The Living Lab</li>
+          <li><span class="num">06</span> Soil Food Web</li>
+          <li><span class="num">07</span> Ferry County Gold Mine</li>
+          <li><span class="num">08</span> Cradle to Cradle</li>
+          <li><span class="num">09</span> Business Opportunities</li>
+          <li><span class="num">10</span> Eco Tourism &amp; Vision</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 3 — EVOLVE TO SURVIVE             ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content s-evolve">
+      <div class="slide-header">
+        <span class="slide-num">03</span>
+        <div>
+          <h2>Evolve to Survive</h2>
+          <span class="sub">Ferry County lies in the National Forest of the Kettle Mountain Range</span>
+        </div>
+      </div>
+      <div class="card-grid cols-2" style="grid-template-rows: auto auto; gap: 18px;">
+        <div class="card">
+          <span class="card-icon">🌱</span>
+          <h3>Partner with Nature</h3>
+          <p>Find answers to climate change not against nature — but <em style="color:var(--lime)">in partnership</em> with it. Spawn industrial symbiosis and resolve the conflict between human and wilderness ecosystems.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔄</span>
+          <h3>Ecosystem Succession</h3>
+          <p>Look deeper into root causes to restore ecosystem balance. Use ecosystem succession as a model to inspire a community to move beyond the "conflict over change" mindset.</p>
+        </div>
+        <div class="card" style="grid-column: 1 / -1;">
+          <span class="card-icon">🌾</span>
+          <h3>Learn the New Language of Carbon</h3>
+          <ul>
+            <li>Agriculture is the ONE sector that can transform from a net CO₂ emitter to a net sequesterer</li>
+            <li>Inspire a rural county to lead Washington in municipal-scale carbon farming</li>
+            <li>Regenerative agriculture practices that sink carbon and create new forms of community capital</li>
+            <li>Foster community resilience and create jobs in the face of disturbance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 4 — FERRY COUNTY                  ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">04</span>
+        <div>
+          <h2>Ferry County</h2>
+          <span class="sub">Major local disturbances &amp; challenges</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card">
+            <h3>⛏ Gold Mine Closure — 2017</h3>
+            <ul>
+              <li>Largest employer in the county</li>
+              <li>Significant spike in unemployment</li>
+              <li>Domino effect on schools, businesses &amp; local tax revenue</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🐺 Cattle &amp; Apex Predators</h3>
+            <ul>
+              <li>Ecosystem imbalance from wolf activity</li>
+              <li>Safety risks on allotments &amp; during forest rejuvenation</li>
+              <li>Poisonous regrowth plants threatening cattle</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.3em; color:var(--gold-lt); font-family:var(--ff-mono); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">Community Goals</p>
+          <div class="tag-cloud">
+            <span class="tag">Build Community</span>
+            <span class="tag">Sustainable Growth</span>
+            <span class="tag">Restore Habitat</span>
+            <span class="tag">Restore Streams</span>
+            <span class="tag">Cultivate Diversity</span>
+            <span class="tag">Support Local Business</span>
+            <span class="tag">Build Resilience</span>
+            <span class="tag">Energy Independence</span>
+            <span class="tag">Holistic Thinking</span>
+            <span class="tag">7 Generations Ahead</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 5 — INSPIRATION FROM NATURE       ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">05</span>
+        <div>
+          <h2>Inspiration from Nature</h2>
+          <span class="sub">Observing forest fires — resilience through disturbance &amp; succession</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <h3>🔥 What Fire Teaches</h3>
+            <ul>
+              <li>Predictable cycle for regeneration</li>
+              <li>Creates new ecological niches</li>
+              <li>Pioneer species enrich soil nitrogen post-fire</li>
+              <li>Burnt debris improves soil health</li>
+              <li>Lodgepole pinecones require fire's heat to open and reseed</li>
+              <li>Keystone species &amp; diversity sustain balanced systems</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="highlight-box">
+            <p>"Turn the linear gold mine business model into a circular solar energy + carbon farming system — making ranchers the heroes in the wolf/cattle conflict solution."</p>
+          </div>
+          <div class="card">
+            <h3>🌿 Inspired By Fire</h3>
+            <ul>
+              <li>Resilience through variation, diversity, redundancy &amp; decentralization</li>
+              <li>Emulate bison grazing to accelerate carbon drawdown</li>
+              <li>Use feedback loops — collect data, employ WSU scientists</li>
+              <li>Integrate development with growth from the soil up</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 6 — TALL GRASS PRAIRIES           ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">06</span>
+        <div>
+          <h2>Tall Grass Prairies</h2>
+          <span class="sub">Ecosystem-inspired agriculture accelerates carbon drawdown</span>
+        </div>
+      </div>
+      <div class="card-grid cols-3" style="margin-bottom: 28px;">
+        <div class="stat-block">
+          <span class="stat-num">#1</span>
+          <p class="stat-label">Sector with potential to flip from emitter to net sequesterer of CO₂</p>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num" style="font-size:0.6em;">Deep Roots</span>
+          <p class="stat-label">Perennial grasses store carbon below ground — unlike annual crops</p>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num" style="font-size:0.6em;">Kernza™</span>
+          <p class="stat-label">Perennial wheat developed by The Land Institute — high-value dual crop</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <p>Ecosystem-inspired agriculture is not just farming — it's carbon management at landscape scale. Perennial grasslands build soil, sequester carbon, support biodiversity, and generate revenue simultaneously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 7 — LIVING LAB                    ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">07</span>
+        <div>
+          <h2>The Living Lab</h2>
+          <span class="sub">Test Nature's solutions — integrate life's principles</span>
+        </div>
+      </div>
+      <div class="card-grid cols-2" style="gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <h3>🧪 Research &amp; Education</h3>
+            <ul>
+              <li>Human–Nature reconnection hub</li>
+              <li>Education and scientific research</li>
+              <li>Partnership with WSU to monitor system performance</li>
+              <li>Cultivate regenerative thinking</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>♻️ Circular Economy Niches</h3>
+            <ul>
+              <li>Cradle to Cradle business models</li>
+              <li>Solar farming integrated into landscape</li>
+              <li>Introduce herd mentality grazing practices</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <h3>🦅 Wildlife &amp; Carbon</h3>
+            <ul>
+              <li>Carbon sequestering grassland</li>
+              <li>Wildlife viewing areas</li>
+              <li>Support keystone species recovery</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🏕️ Tourism</h3>
+            <ul>
+              <li>Eco-tourism infrastructure</li>
+              <li>Wolf &amp; predator viewing programs</li>
+              <li>Cultural and natural heritage programming</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 8 — LIVING LAB + SOIL FOOD WEB   ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">08</span>
+        <div>
+          <h2>Living Lab &amp; Soil Food Web</h2>
+          <span class="sub">A fully integrated regenerative + generative system</span>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-bottom:28px;">
+        <p>Creating a regenerative, carbon-sequestering agro-ecosystem that produces multiple forms of capital — economic, ecological, and social — while enhancing the story of Ferry County.</p>
+      </div>
+      <div class="tag-cloud">
+        <span class="tag">Holistic Decision Making</span>
+        <span class="tag">Carbon Farming</span>
+        <span class="tag">Solar Farming</span>
+        <span class="tag">Agroforestry</span>
+        <span class="tag">Silvopastoral Grazing</span>
+        <span class="tag">Alley Cropping</span>
+        <span class="tag">Permaculture</span>
+        <span class="tag">Keyline Sub-soiling</span>
+        <span class="tag">Soil Food Web Building</span>
+        <span class="tag">No-Till Production</span>
+        <span class="tag">Thermal Compost</span>
+        <span class="tag">STUN Breeding</span>
+        <span class="tag">Managed Livestock</span>
+        <span class="tag">Industrial Symbiosis</span>
+        <span class="tag">Cradle to Cradle</span>
+        <span class="tag">Eco-Tourism</span>
+        <span class="tag">Wildlife Viewing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 9 — FERRY COUNTY GOLD MINE        ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">09</span>
+        <div>
+          <h2>Ferry County Gold Mine</h2>
+          <span class="sub">Turning a depleted gold mine into an infinitely sustainable "gold mine"</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <h3>⛏ Buckhorn Mine Site</h3>
+            <ul>
+              <li>Proposed site for the Living Lab</li>
+              <li>Multi-use land for perennial carbon-sequestering grassland</li>
+              <li>Integrated grazing, eco-agriculture &amp; solar power generation</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>☀️ Solar Farming — Multiple Benefits</h3>
+            <ul>
+              <li>Multi-use land — grazing + energy on same acreage</li>
+              <li>Shade for cattle — reduces heat stress</li>
+              <li>Retains more moisture in the land</li>
+              <li>Solar flash deterrents for wolves &amp; apex predators</li>
+              <li>Sustainable energy independence for the county</li>
+              <li>Potential tax credit income for the community</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 10 — CRADLE TO CRADLE             ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">10</span>
+        <div>
+          <h2>Cradle to Cradle</h2>
+          <span class="sub">Industrial symbiosis — byproducts of perennial grasses as economic engines</span>
+        </div>
+      </div>
+      <div class="alliance-row">
+        <div class="alliance-item">
+          <span class="a-icon">🍺</span>
+          <div>
+            <h4>Patagonia B-Corp — Land Institute — Hop Works Brewery</h4>
+            <p>Produce tall grass prairie ale made from carbon-sequestering Kernza® perennial grains, spawning microbrewery and agro-tourism.</p>
+          </div>
+        </div>
+        <div class="alliance-item">
+          <span class="a-icon">☕</span>
+          <div>
+            <h4>Kernza Cafés</h4>
+            <p>Community gathering spaces featuring bread and baked goods made from Kernza flour — local brand anchor and tourist destination.</p>
+          </div>
+        </div>
+        <div class="alliance-item">
+          <span class="a-icon">🌱</span>
+          <div>
+            <h4>Land Institute + Washington State University (Mt. Vernon)</h4>
+            <p>Perennial grass seed crops for erosion control, habitat restoration, carbon farming, xeriscaping, and drought-tolerant landscapes — high value-return market.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 11 — BUSINESS OPPORTUNITIES       ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">11</span>
+        <div>
+          <h2>Business Opportunities</h2>
+          <span class="sub">A five-year development plan — from degraded land to thriving economy</span>
+        </div>
+      </div>
+      <div class="card-grid cols-3" style="gap:18px;">
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h3>Energy</h3>
+          <ul>
+            <li>Solar farming on reclaimed mine land</li>
+            <li>Energy independence for county</li>
+            <li>Tax credit revenue streams</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌾</span>
+          <h3>Agriculture</h3>
+          <ul>
+            <li>Kernza® perennial grain production</li>
+            <li>Seed crop sales (high-value market)</li>
+            <li>Silvopastoral ranching</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏭</span>
+          <h3>Industrial Symbiosis</h3>
+          <ul>
+            <li>Microbrewery / craft beverages</li>
+            <li>Kernza café and bakery</li>
+            <li>Cradle-to-cradle by-product exchange</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔬</span>
+          <h3>Research &amp; Education</h3>
+          <ul>
+            <li>Living Lab with WSU partnership</li>
+            <li>Carbon farming demonstration site</li>
+            <li>School program + internships</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">🐺</span>
+          <h3>Wolf Economy</h3>
+          <ul>
+            <li>Wolf viewing corridors</li>
+            <li>Guided tours &amp; wildlife experiences</li>
+            <li>Model: Yellowstone wolf tourism</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏕️</span>
+          <h3>Eco-Tourism</h3>
+          <ul>
+            <li>Eco-yurt camps &amp; glamping</li>
+            <li>Birding (48M US watchers)</li>
+            <li>Regenerative farm retreats</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 12 — ECO TOURISM                  ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-content">
+      <div class="slide-header">
+        <span class="slide-num">12</span>
+        <div>
+          <h2>Eco Tourism</h2>
+          <span class="sub">Ferry County — where people reconnect with nature</span>
+        </div>
+      </div>
+      <div class="card-grid cols-2" style="gap:20px;">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <h3>🐺 Wolf Viewing</h3>
+            <ul>
+              <li>Wolf-related tourism generates <strong style="color:var(--gold-lt)">$7M/year</strong> in Yellowstone alone</li>
+              <li>$35M+ annually to the broader surrounding area</li>
+              <li>Ranchers become stewards — not adversaries</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🐦 Birding</h3>
+            <ul>
+              <li>48 million bird watchers in the United States</li>
+              <li>17M+ willing to travel specifically for birding</li>
+              <li>Rare &amp; endangered species habitat supports premium experiences</li>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <h3>🦁 Lynx &amp; Wolverine Habitat</h3>
+            <ul>
+              <li>Keeping forests wild is critical for endangered Lynx and Wolverine</li>
+              <li>Intact wilderness = premium wildlife tourism asset</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🏕️ Eco-Yurt Camps</h3>
+            <ul>
+              <li>Immersive nature stays integrated with Living Lab</li>
+              <li>Educational programming for families and schools</li>
+              <li>Low-impact infrastructure on reclaimed land</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 13 — VISION                       ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-vision">
+      <div class="slide-header" style="border-bottom-color: rgba(201,168,76,0.2);">
+        <span class="slide-num">13</span>
+        <div>
+          <h2>Vision</h2>
+          <span class="sub">Where we are going</span>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-bottom: 32px; background: linear-gradient(135deg, rgba(46,125,82,0.3) 0%, rgba(201,168,76,0.12) 100%);">
+        <p>"When people, land, and community are as one, all three members prosper. By consulting nature as a mentor and measure, embracing diversity and creating a Living Lab of collaboration, Ferry County can lead innovative approaches to social, economic and environmental restoration — where ranchers become heroes, while promoting a prosperous and enduring community."</p>
+      </div>
+      <div class="card-grid cols-3" style="gap:16px;">
+        <div class="card" style="text-align:center; padding:22px;">
+          <span style="font-size:0.7em; display:block; margin-bottom:8px;">🌍</span>
+          <h3 style="text-align:center; margin-bottom:8px;">Ecological</h3>
+          <p style="text-align:center;">Restored habitats, native species, carbon-sequestering grasslands</p>
+        </div>
+        <div class="card" style="text-align:center; padding:22px;">
+          <span style="font-size:0.7em; display:block; margin-bottom:8px;">💰</span>
+          <h3 style="text-align:center; margin-bottom:8px;">Economic</h3>
+          <p style="text-align:center;">New jobs, diverse revenue streams, energy independence</p>
+        </div>
+        <div class="card" style="text-align:center; padding:22px;">
+          <span style="font-size:0.7em; display:block; margin-bottom:8px;">🤝</span>
+          <h3 style="text-align:center; margin-bottom:8px;">Social</h3>
+          <p style="text-align:center;">Community cohesion, 7-generation thinking, ranchers as heroes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SLIDE 14 — THANK YOU / QUOTE            ║
+       ╚══════════════════════════════════════════╝ -->
+  <section>
+    <div class="slide s-thanks">
+      <div class="bg-dot-grid"></div>
+      <h1>Thank You</h1>
+      <p class="sub">Project Deep Roots — Biomimicry Design Challenge</p>
+      <div class="deco-line" style="width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin: 0 auto 40px;"></div>
+      <blockquote style="font-family:var(--ff-serif); font-style:italic; font-size:0.46em; color:var(--cream); max-width:700px; margin: 0 auto 28px; line-height:1.6;">
+        "When the forest and the city are functionally indistinguishable, then we know we've reached sustainability."
+      </blockquote>
+      <p style="font-family:var(--ff-mono); font-size:0.24em; color:var(--gold); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:50px;">— Janine Benyus</p>
+      <span class="date-badge">May 4, 2017 · Biomimicry Design Challenge</span>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- Reveal.js -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    progress: true,
+    transition: 'fade',
+    transitionSpeed: 'slow',
+    backgroundTransition: 'fade',
+    controls: true,
+    controlsLayout: 'bottom-right',
+    keyboard: true,
+    overview: true,
+    touch: true,
+    width: 1280,
+    height: 720,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+  });
+</script>
+</body>
+</html>
